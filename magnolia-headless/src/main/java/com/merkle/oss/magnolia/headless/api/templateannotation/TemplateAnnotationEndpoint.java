@@ -155,15 +155,16 @@ public class TemplateAnnotationEndpoint {
             return getTemplateDefinition(templateNode).map(definition ->
                     Map.entry(templateNode.getPath(), renderAnnotations(templateNode, definition, createTemplatingElement(templateNode, contextProvider.get())))
             );
-        } catch (Exception ignored) {
+        } catch (Exception e) {
             try {
                 if (new IsComponent<>().test(templateNode)) {
                     final ErrorComponentElement errorComponent = createErrorComponentElement(contextProvider.get());
                     return Optional.of(Map.entry(templateNode.getPath(), renderAnnotations(templateNode, errorComponent.getTemplateDefinition(), errorComponent)));
                 }
-            } catch (Exception e){
-                LOG.error("Failed to getTemplateAnnotationEntries for "+templateNode.getPath()+", skipping", e);
+            } catch (Exception e2){
+                LOG.error("Failed to handle component error for "+templateNode.getPath()+", skipping", e2);
             }
+            LOG.error("Failed to getTemplateAnnotationEntries for "+templateNode.getPath()+", skipping", e);
             return Optional.empty();
         }
     }
