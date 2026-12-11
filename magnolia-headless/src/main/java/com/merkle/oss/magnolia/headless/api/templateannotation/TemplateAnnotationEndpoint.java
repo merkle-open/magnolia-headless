@@ -259,17 +259,17 @@ public class TemplateAnnotationEndpoint {
         return new ErrorComponentElement(serverConfiguration, renderingEngine.getRenderingContext(), webContext, templatingModuleProvider);
     }
     private AbstractContentTemplatingElement createTemplatingElement(final PowerNode node, final WebContext webContext) {
-        switch (node.getPrimaryNodeType().getName()) {
-        case NodeTypes.Page.NAME:
+        if(node.isNodeType(NodeTypes.Page.NAME)) {
             return new PageElement(serverConfiguration, renderingEngine.getRenderingContext(), templatingModuleProvider, webContext);
-        case NodeTypes.Area.NAME:
+        }
+        if(node.isNodeType(NodeTypes.Area.NAME)) {
             final AreaElement areaElement = new AreaElement(serverConfiguration, renderingEngine.getRenderingContext(), renderingEngine, variationResolver, templatingModuleProvider, webContext, lockManager);
             areaElement.setName(node.getName());
             return areaElement;
-        case NodeTypes.Component.NAME:
-            return new ComponentElement(serverConfiguration, renderingEngine.getRenderingContext(), renderingEngine, templateDefinitionAssignment, webContext, templatingModuleProvider);
-        default:
-            throw new IllegalArgumentException("Unsupported node type: " + node.getPrimaryNodeType().getName());
         }
+        if(node.isNodeType(NodeTypes.Component.NAME)) {
+            return new ComponentElement(serverConfiguration, renderingEngine.getRenderingContext(), renderingEngine, templateDefinitionAssignment, webContext, templatingModuleProvider);
+        }
+        throw new IllegalArgumentException("Unsupported node type: " + node.getPrimaryNodeType().getName());
     }
 }
