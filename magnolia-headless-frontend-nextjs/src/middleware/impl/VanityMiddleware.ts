@@ -13,7 +13,7 @@ export enum RedirectType {
 	FORWARD = 'forward',
 }
 
-interface Vanity {
+export interface Vanity {
 	destination: string;
 	type: RedirectType;
 	disableCache: boolean;
