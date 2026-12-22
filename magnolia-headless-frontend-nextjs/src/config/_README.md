@@ -104,14 +104,14 @@ import {
     HEADLESS_CONFIG_PROVIDER_TOKEN,
     COMPONENTS_MAPPINGS_PROVIDER_TOKEN,
     LOGGER_TOKEN,
-    STYLESHEET_PROVIDER_I_TOKEN
+    STYLESHEET_PROVIDER_TOKEN
 } from '@merkle-open/magnolia-headless-frontend-nextjs';
 import { Logger } from '@merkle-open/magnolia-headless-frontend-nextjs';
 
 export default function register(container: DependencyContainer) {
     container.register(HEADLESS_CONFIG_PROVIDER_TOKEN, {useClass: SampleHeadlessConfigProvider});
     container.register(COMPONENTS_MAPPINGS_PROVIDER_TOKEN, {useClass: SampleComponentMappingsProvider});
-    container.register(STYLESHEET_PROVIDER_I_TOKEN, {useClass: SampleStylesheetProvider});
+    container.register(STYLESHEET_PROVIDER_TOKEN, {useClass: SampleStylesheetProvider});
     container.register(LOGGER_TOKEN, { useClass: SampleLogger });
 }
 ```

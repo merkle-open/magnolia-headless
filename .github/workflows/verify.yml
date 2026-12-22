@@ -32,4 +32,4 @@ jobs:
           node-version-file: ./magnolia-headless-frontend-nextjs/.nvmrc
       - name: Node verify
         working-directory: ./magnolia-headless-frontend-nextjs
-        run: npm ci && npm run build && npm run lint
+        run: npm ci && npm run build && npm run lint && npm run test
