@@ -55,6 +55,22 @@ vanityMocks.set('/some/multi/path/vanity', (lang: string) => {
 		carryOverQueryParams: false,
 	};
 });
+vanityMocks.set('/ek/fw', (lang: string) => {
+	return {
+		destination: `/${lang}/some2digitMultiPathDestination`,
+		type: RedirectType.TEMPORARY,
+		disableCache: false,
+		carryOverQueryParams: false,
+	};
+});
+vanityMocks.set('/fw', (lang: string) => {
+	return {
+		destination: `/${lang}/some2digitLocaleMultiPathDestination`,
+		type: RedirectType.TEMPORARY,
+		disableCache: false,
+		carryOverQueryParams: false,
+	};
+});
 
 const VANITY_ENDPOINT_REGEX = /^\/\.rest\/headless\/(\w{2})\/vanity$/;
 vi.stubGlobal(
@@ -156,6 +172,26 @@ describe('VanityMiddleware', () => {
 	test('apply - no language use browser language', async () => {
 		expect(await middleware.apply(getRequest('https://frontend-mock.com/someTempVanity'), new NextResponse())).toEqual({
 			response: NextResponse.redirect('https://frontend-mock.com/de/someTempDestination', {
+				headers: new Headers([]),
+				status: 307,
+			}),
+			break: true,
+		});
+	});
+
+	test('apply - some2digitMultiPathDestination', async () => {
+		expect(await middleware.apply(getRequest('https://frontend-mock.com/ek/fw'), new NextResponse())).toEqual({
+			response: NextResponse.redirect('https://frontend-mock.com/de/some2digitMultiPathDestination', {
+				headers: new Headers([]),
+				status: 307,
+			}),
+			break: true,
+		});
+	});
+
+	test('apply - some2digitLocaleMultiPathDestination', async () => {
+		expect(await middleware.apply(getRequest('https://frontend-mock.com/en/fw'), new NextResponse())).toEqual({
+			response: NextResponse.redirect('https://frontend-mock.com/en/some2digitLocaleMultiPathDestination', {
 				headers: new Headers([]),
 				status: 307,
 			}),

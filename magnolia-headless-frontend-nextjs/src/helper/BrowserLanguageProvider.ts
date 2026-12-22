@@ -2,15 +2,19 @@
 import { NextRequest } from 'next/server.d.ts';
 import { injectable, inject } from 'tsyringe';
 import { Logger } from './Logger.ts';
+import { LanguageValidator } from './LanguageValidator.ts';
 
 @injectable()
 export class BrowserLanguageProvider {
-	constructor(@inject(Logger) private readonly logger: Logger) {}
+	constructor(
+		@inject(Logger) private readonly logger: Logger,
+		@inject(LanguageValidator) private readonly languageValidator: LanguageValidator,
+	) {}
 
 	public getBrowserLanguage(req: NextRequest): string {
 		try {
 			if (req.headers.has('accept-language')) {
-				return this.parseAcceptLanguageHeader(req.headers.get('accept-language'));
+				return this.languageValidator.validate(this.parseAcceptLanguageHeader(req.headers.get('accept-language')));
 			}
 		} catch (e) {
 			this.logger.debug(`failed to get language! ${e.message}`);

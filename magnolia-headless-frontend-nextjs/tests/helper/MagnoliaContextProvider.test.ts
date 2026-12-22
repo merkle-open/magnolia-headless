@@ -84,7 +84,7 @@ describe('MagnoliaContextProvider', () => {
 		});
 	});
 
-	test.each(['/sdf/somePage', '/dee', '/d'])('getContext_validLanguage(%s)', (path) => {
+	test.each(['/sdf/somePage', '/dee', '/d', '/ek', '/ek/somePage'])('getContext_validLanguage(%s)', (path) => {
 		const provider = testContainer(false).resolve<MagnoliaContextProvider>(MagnoliaContextProvider);
 		expect(() => provider.getMagnoliaContext(new URL(`https://frontend-mock.com${path}`))).toThrow(new Error(`Failed to get language from url ${path}`));
 	});

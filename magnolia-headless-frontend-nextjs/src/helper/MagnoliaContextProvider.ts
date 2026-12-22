@@ -2,6 +2,7 @@ import { EditorContextService, IMagnoliaContext } from '@magnolia/frontend-helpe
 import { inject, injectable } from 'tsyringe';
 import { Logger } from './Logger.ts';
 import { type HeadlessConfigProviderI, HEADLESS_CONFIG_PROVIDER_TOKEN } from '../config/ConfigProvider.ts';
+import { LanguageValidator } from './LanguageValidator.ts';
 
 export interface ExtendedMagnoliaContext extends IMagnoliaContext {
 	domain: string;
@@ -16,6 +17,7 @@ export class MagnoliaContextProvider {
 	constructor(
 		@inject(HEADLESS_CONFIG_PROVIDER_TOKEN) readonly configProvider: HeadlessConfigProviderI,
 		@inject(Logger) private readonly logger: Logger,
+		@inject(LanguageValidator) private readonly languageValidator: LanguageValidator,
 	) {
 		this.multiTree = configProvider.get().multiTree;
 	}
@@ -42,7 +44,7 @@ export class MagnoliaContextProvider {
 	private getLanguage(resolvedUrl: string) {
 		try {
 			this.logger.debug('getting language from ' + resolvedUrl);
-			return this.urlRegex(resolvedUrl)[1];
+			return this.languageValidator.validate(this.urlRegex(resolvedUrl)[1]);
 		} catch {
 			throw new Error('Failed to get language from url ' + resolvedUrl);
 		}
