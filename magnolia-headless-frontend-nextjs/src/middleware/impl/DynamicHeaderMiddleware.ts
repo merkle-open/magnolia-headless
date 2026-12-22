@@ -5,12 +5,12 @@ import { AbstractMiddleware, MiddlewareNextResponse, MiddlewareResult } from '..
 import { inject, injectable } from 'tsyringe';
 import { type HeadlessConfigProviderI, MagnoliaApiEndpointsProvider, HEADLESS_CONFIG_PROVIDER_TOKEN } from '../../config/ConfigProvider.ts';
 
-enum Target {
+export enum Target {
 	REQUEST = 'REQUEST',
 	RESPONSE = 'RESPONSE',
 	BOTH = 'BOTH',
 }
-interface HeaderValue {
+export interface HeaderValue {
 	value: string;
 	target: Target;
 }
